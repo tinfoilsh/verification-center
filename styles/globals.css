@@ -99,8 +99,9 @@
     --primary-foreground: var(--color-brand-dark);
     --primary-hover: var(--color-accent-light-darker);
     --primary-active: var(--color-accent-light-darker);
-    --link: var(--color-accent-dark);
-    --link-hover: var(--color-accent-dark-darker);
+    --verified: 220.2 77.3% 27.65%;
+    --link: var(--verified);
+    --link-hover: 220.2 77.3% 20.8%;
     --secondary: var(--surface-sidebar-button);
     --secondary-foreground: var(--content-primary);
     --muted: var(--surface-secondary);
@@ -157,7 +158,8 @@
     --primary-foreground: var(--color-brand-dark);
     --primary-hover: var(--color-accent-light-darker);
     --primary-active: var(--color-accent-light-darker);
-    --link: 257 32% 70%;
+    --verified: 213.1 93.9% 67.84%;
+    --link: var(--verified);
     --link-hover: var(--color-brand-light);
     --secondary: var(--surface-sidebar-button);
     --secondary-foreground: var(--content-primary);

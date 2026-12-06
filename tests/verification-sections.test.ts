@@ -15,15 +15,15 @@ const HEADER_DIVIDER_WIDTH = "1px";
 const VERIFICATION_BADGE_LABEL = /^(Attested|Verified)\s*✓$/;
 const BRAND_ACCENTS = {
   light: {
-    verified: "rgb(0, 68, 68)",
-    background: "rgba(168, 199, 209, 0.2)",
-    link: "rgb(0, 68, 68)",
-    hover: "rgb(0, 51, 51)",
+    verified: "rgb(16, 52, 125)",
+    background: "rgba(16, 52, 125, 0.1)",
+    link: "rgb(16, 52, 125)",
+    hover: "rgb(12, 39, 94)",
   },
   dark: {
-    verified: "rgb(168, 199, 209)",
-    background: "rgba(168, 199, 209, 0.1)",
-    link: "rgb(168, 154, 203)",
+    verified: "rgb(96, 165, 250)",
+    background: "rgba(96, 165, 250, 0.1)",
+    link: "rgb(96, 165, 250)",
     hover: "rgb(249, 248, 246)",
   },
 };

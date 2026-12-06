@@ -1,9 +1,8 @@
 import { useState } from 'react'
 import { PiCaretDown, PiSpinner } from 'react-icons/pi'
-import { TfShieldX as ShieldXIcon, TfLock as LockIcon, TfTerminal as TerminalIcon, TfCpuCheck as CpuCheckIcon, TfWarning as WarningIcon, TfBoxCheckmark as CheckmarkIcon, TfBoxX as XIcon } from '@tinfoilsh/tinfoil-icons'
+import { TfShieldX as ShieldXIcon, TfLock as LockIcon, TfTerminal as TerminalIcon, TfCpuCheck as CpuCheckIcon, TfWarning as WarningIcon, TfCheckmarkCircle, TfBoxX as XIcon } from '@tinfoilsh/tinfoil-icons'
 import { motion, AnimatePresence } from 'framer-motion'
 import { FONT_FAMILIES } from '@/lib/constants/verification'
-import { TINFOIL_ACCENT_LIGHT, TINFOIL_ACCENT_DARK } from '@/lib/constants/colors'
 import type { VerificationDocument } from '@/lib/types/verification'
 import { TextureGrid } from './texture-grid'
 import { VerifierHeader } from './verifier-header'
@@ -151,7 +150,7 @@ export function VerificationInitialState({
               ? 'border-red-500/30 bg-surface-raised text-red-600 dark:text-red-400'
               : status === 'verifying'
                 ? 'border-border-subtle bg-surface-raised text-content-secondary'
-                : 'border-brand-accent-dark/30 bg-surface-raised text-brand-accent-dark dark:border-brand-accent-light/30 dark:text-brand-accent-light'
+                : 'border-verified/30 bg-verified/[0.08] text-verified dark:bg-verified/10'
           }`}
         >
           <div className="flex flex-col gap-2">
@@ -168,10 +167,10 @@ export function VerificationInitialState({
             </p>
             {status === 'success' && (
               <div
-                className="flex items-center gap-2 flex-wrap"
+                className="flex items-center gap-2 flex-wrap text-content-primary"
                 style={{ fontFamily: FONT_FAMILIES.AEONIK_FONO, fontSize: '14px' }}
               >
-                <span className="font-medium">Hardware attested by:</span>
+                <span className="font-medium text-content-muted">Hardware attested by:</span>
                 {isSEV && (
                   <span
                     className="inline-block h-3 w-12"
@@ -233,7 +232,6 @@ export function VerificationInitialState({
           {visibleTabs.map((tab) => {
             const stepStatus = getStepStatus(tab.id)
             const isActive = activeTabs.includes(tab.id)
-            const successColor = isDarkMode ? TINFOIL_ACCENT_LIGHT : TINFOIL_ACCENT_DARK
 
             return (
               <div
@@ -258,9 +256,9 @@ export function VerificationInitialState({
                     stepStatus === 'error'
                       ? isDarkMode ? 'bg-red-500/15 text-red-400' : 'bg-red-50 text-red-600'
                       : stepStatus === 'success'
-                        ? isDarkMode ? 'bg-white/[0.04]' : 'bg-gray-100'
+                        ? 'bg-gray-100 text-verified dark:bg-white/[0.04]'
                         : isDarkMode ? 'bg-white/[0.04] text-content-secondary' : 'bg-gray-100 text-gray-500'
-                  }`} style={stepStatus === 'success' ? { color: successColor } : {}}>
+                  }`}>
                     {tab.icon}
                   </span>
 
@@ -269,13 +267,12 @@ export function VerificationInitialState({
                       stepStatus === 'error'
                         ? isDarkMode ? 'text-red-400' : 'text-red-600'
                         : stepStatus === 'success'
-                          ? ''
+                          ? 'text-content-primary'
                           : isDarkMode ? 'text-content-primary' : 'text-gray-900'
                     }`}
                     style={{
                       fontFamily: FONT_FAMILIES.AEONIK_FONO,
                       fontSize: '14px',
-                      ...(stepStatus === 'success' ? { color: successColor } : {})
                     }}
                   >
                     <span className={stepStatus === 'success' ? '' : isDarkMode ? 'text-content-muted' : 'text-gray-500'}>{tab.prefix}</span>{' '}
@@ -287,24 +284,21 @@ export function VerificationInitialState({
                        ? isDarkMode ? 'text-red-400' : 'text-red-600'
                        : stepStatus === 'pending'
                          ? isDarkMode ? 'rounded-full bg-gray-700/50 text-gray-400' : 'rounded-full bg-gray-200 text-gray-500'
-                         : ''
-                   }`} style={stepStatus === 'success' ? {
-                     color: successColor
-                   } : {}}>
+                          : 'text-verified'
+                   }`}>
                     {stepStatus === 'error' ? (
                       <XIcon className="h-5 w-5" />
                     ) : stepStatus === 'pending' ? (
                       <PiSpinner className="h-3 w-3 animate-spin" />
                     ) : (
-                      <CheckmarkIcon className="h-5 w-5" />
+                      <TfCheckmarkCircle className="h-5 w-5" aria-hidden="true" />
                     )}
                   </span>
 
                   <PiCaretDown
                     className={`h-4 w-4 flex-shrink-0 transition-transform duration-200 ${
                       isActive ? 'rotate-180' : ''
-                    } ${stepStatus === 'success' ? '' : isDarkMode ? 'text-content-muted' : 'text-gray-400'}`}
-                    style={stepStatus === 'success' ? { color: successColor } : {}}
+                    } ${isDarkMode ? 'text-content-muted' : 'text-gray-400'}`}
                   />
                 </button>
 

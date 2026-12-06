@@ -116,7 +116,7 @@ export function CodeTab({
             </div>
             {stepStatus === 'success' && (
               <div
-                className="flex flex-shrink-0 items-center gap-0.5 rounded-site-control bg-brand-accent-light/20 px-1.5 py-0.5 font-medium text-brand-accent-dark dark:bg-brand-accent-light/10 dark:text-brand-accent-light"
+                className="flex flex-shrink-0 items-center gap-0.5 rounded-site-control bg-verified/10 px-1.5 py-0.5 font-medium text-verified"
                 style={{
                   fontFamily: FONT_FAMILIES.AEONIK_FONO,
                   fontSize: STATUS_BADGE_FONT_SIZE,
