@@ -2,9 +2,9 @@
 
 Use Steel Mist blue (`#A8C7D1`) with Midnight Petrol (`#05252E`) text for primary
 actions in both themes, through the `primary` tokens.
-Use Deep Teal (`#004444`) for verified states on light surfaces and Steel Mist
-(`#A8C7D1`) on dark surfaces. Links and focus indicators use theme-aware `link`
-and `ring` tokens; dark-mode links use light Twilight (`#A89ACB`).
+Use the iOS verification blue (`#10347D` in light mode, `#60A5FA` in dark
+mode) through the `verified` token for verified states. Links share that blue
+through the `link` token; focus indicators use `ring`.
 Use `surface-canvas` (Bone), `surface-raised` (white), and `surface-muted`
 (`#F0F4F4`), mapped to `#121212`, `#1C1C1E`, and `#2C2C2E` in dark mode.
 Keep theme variables scoped to `.tinfoil-verification-theme` for embedding.

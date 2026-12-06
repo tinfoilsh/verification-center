@@ -75,6 +75,7 @@ const config: Config = {
         border: 'hsl(var(--border) / <alpha-value>)',
         input: 'hsl(var(--input) / <alpha-value>)',
         ring: 'hsl(var(--ring) / <alpha-value>)',
+        verified: 'hsl(var(--verified) / <alpha-value>)',
         link: {
           DEFAULT: 'hsl(var(--link) / <alpha-value>)',
           hover: 'hsl(var(--link-hover) / <alpha-value>)',

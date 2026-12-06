@@ -69,11 +69,8 @@ export function TinfoilBadge({
   const buttonClass = [
     'tinfoil-verification-theme transition-all duration-500 w-full h-full',
     isDarkMode ? 'dark' : '',
-    computedState === 'success' && isDarkMode
-      ? 'border-brand-accent-light/30 bg-brand-accent-light/10 text-brand-accent-light hover:bg-brand-accent-light/20'
-      : '',
-    computedState === 'success' && !isDarkMode
-      ? 'border-brand-accent-dark/30 bg-brand-accent-light/10 text-brand-accent-dark hover:bg-brand-accent-light/20'
+    computedState === 'success'
+      ? 'border-verified/30 bg-verified/10 text-verified hover:bg-verified/20'
       : '',
     computedState === 'error' && isDarkMode
       ? 'border-red-600/30 bg-red-600/10 text-red-600 hover:bg-red-600/20'
