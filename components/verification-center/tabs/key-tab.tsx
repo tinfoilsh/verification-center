@@ -67,7 +67,7 @@ export function KeyTab({
               Your unique encryption key
             </div>
             <div
-              className={`break-all font-mono ${
+              className={`line-clamp-4 break-all font-mono ${
                 isDarkMode ? 'text-content-primary' : 'text-gray-900'
               }`}
               style={{ fontSize: '12px' }}
@@ -130,7 +130,7 @@ export function KeyTab({
             )}
           </div>
           <div
-            className={`break-all font-mono ${
+            className={`line-clamp-4 break-all font-mono ${
               isDarkMode ? 'text-content-primary' : 'text-gray-900'
             }`}
             style={{ fontSize: '12px' }}
