@@ -1,8 +1,14 @@
 {
-  "app": "https://github.com/tinfoilsh/verification-center",
   "version": "${VERSION_PLACEHOLDER}",
+  "origin": "https://verification-center.tinfoil.sh",
+  "source": "https://github.com/tinfoilsh/verification-center",
+  "artifact": "https://github.com/tinfoilsh/verification-center/releases/download/${version}/site-${version}.tar.gz",
+  "directory": ".vercel/output/static",
+  "clean_urls": true,
   "default_csp": "default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' data:; font-src 'self';",
   "default_index": "index.html",
-  "default_fallback": "/404.html",
+  "fallbacks": [
+    "/404.html"
+  ],
   "extra_csp": {}
 }
