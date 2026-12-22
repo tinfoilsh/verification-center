@@ -97,6 +97,12 @@ jobs:
           echo "deploy_id=$DEPLOY_ID" >> $GITHUB_OUTPUT
           echo "deploy_url=https://$DEPLOY_URL" >> $GITHUB_OUTPUT
 
+      # The project does not hand its domains to new production deployments on its own (so that Vercel's own build of
+      # main, unsigned, never takes them); the signed one is promoted here.
+      - name: Promote to production
+        if: startsWith(github.ref, 'refs/tags/')
+        run: vercel promote ${{ steps.deploy.outputs.deploy_url }} --yes --token=${{ secrets.VERCEL_TOKEN }}
+
       # See https://github.com/vercel/community/discussions/953
       - name: Attach preview domain
         if: ${{ !startsWith(github.ref, 'refs/tags/') }}
