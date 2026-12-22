@@ -101,7 +101,7 @@ jobs:
       # main, unsigned, never takes them); the signed one is promoted here.
       - name: Promote to production
         if: startsWith(github.ref, 'refs/tags/')
-        run: vercel promote ${{ steps.deploy.outputs.deploy_url }} --yes --token=${{ secrets.VERCEL_TOKEN }}
+        run: vercel promote ${{ steps.deploy.outputs.deploy_id }} --yes --token=${{ secrets.VERCEL_TOKEN }}
 
       # See https://github.com/vercel/community/discussions/953
       - name: Attach preview domain
