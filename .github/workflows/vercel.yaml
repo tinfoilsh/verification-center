@@ -1,6 +1,7 @@
 name: Vercel + WEBCAT
 
-# Every push runs the tests; a tag is a release: signed, archived on the GitHub release, deployed to production.
+# Every push is tested and deployed as a Vercel preview, without WEBCAT. A tag is a release: signed, archived on the
+# GitHub release, deployed to production.
 on:
   push:
     branches: ["**"]
@@ -9,7 +10,9 @@ on:
 env:
   VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
   VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
+  VERCEL_ENV: ${{ startsWith(github.ref, 'refs/tags/') && 'production' || 'preview' }}
   VERCEL_OUTPUT: ".vercel/output"
+  PROD_FLAG: ${{ startsWith(github.ref, 'refs/tags/') && '--prod' || '' }}
 
 jobs:
   test:
@@ -27,7 +30,6 @@ jobs:
       - run: npm test
 
   deploy:
-    if: startsWith(github.ref, 'refs/tags/')
     needs: test
     runs-on: ubuntu-latest
     permissions:
@@ -37,37 +39,42 @@ jobs:
       - uses: actions/checkout@v4
 
       - name: Install WEBCAT CLI
+        if: startsWith(github.ref, 'refs/tags/')
         run: npm install --global @freedomofpress/webcat-cli@1.0.0
 
       - name: Install Vercel CLI
         run: npm install --global vercel@latest
 
       - name: Pull Vercel Environment Information
-        run: vercel pull --yes --environment=production --token=${{ secrets.VERCEL_TOKEN }} --local-config=webcat/vercel.config.json
+        run: vercel pull --yes --environment=${{ env.VERCEL_ENV }} --token=${{ secrets.VERCEL_TOKEN }} --local-config=webcat/vercel.config.json
 
       - name: Build Project Artifacts
-        run: vercel build --prod --token=${{ secrets.VERCEL_TOKEN }}  --local-config=webcat/vercel.config.json
+        run: vercel build ${{ env.PROD_FLAG }} --token=${{ secrets.VERCEL_TOKEN }}  --local-config=webcat/vercel.config.json
 
       - name: List Project Artifacts
         run: find ${{ env.VERCEL_OUTPUT }}
 
       - name: Populate version in webcat.config.json
+        if: startsWith(github.ref, 'refs/tags/')
         run: |
           jq --arg v "$GITHUB_REF_NAME" '.version = $v' webcat/webcat.config.json > tmp.json
           mv tmp.json webcat/webcat.config.json
 
       # Inherits the history from the archive of the release the site serves, generates and signs the manifest
-      # (Rekor v2, TSA timestamp), writes .well-known/webcat and the archive.
+      # (Rekor v2, TSA timestamp), writes .well-known/webcat and the archive. Vercel never serves _next/__private.
       - name: WEBCAT release
-        run: webcat release --type sigstore --config webcat/webcat.config.json
+        if: startsWith(github.ref, 'refs/tags/')
+        run: webcat release --type sigstore --config webcat/webcat.config.json --exclude _next/__private
 
       - name: Copy WEBCAT metadata
+        if: startsWith(github.ref, 'refs/tags/')
         run: cp -r .well-known ${{ env.VERCEL_OUTPUT }}/static/
 
       - name: List Project Upload
         run: find ${{ env.VERCEL_OUTPUT }}
 
       - name: Publish GitHub release
+        if: startsWith(github.ref, 'refs/tags/')
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
@@ -79,7 +86,7 @@ jobs:
       - name: Deploy Project Artifacts to Vercel
         id: deploy
         run: |
-          DEPLOY_JSON=$(vercel deploy --prebuilt --prod --token=${{ secrets.VERCEL_TOKEN }} --json)
+          DEPLOY_JSON=$(vercel deploy --prebuilt ${{ env.PROD_FLAG }} --token=${{ secrets.VERCEL_TOKEN }} --json)
 
           DEPLOY_ID=$(echo "$DEPLOY_JSON" | jq -r '.id')
           DEPLOY_URL=$(echo "$DEPLOY_JSON" | jq -r '.url')
@@ -89,3 +96,14 @@ jobs:
 
           echo "deploy_id=$DEPLOY_ID" >> $GITHUB_OUTPUT
           echo "deploy_url=https://$DEPLOY_URL" >> $GITHUB_OUTPUT
+
+      # See https://github.com/vercel/community/discussions/953
+      - name: Attach preview domain
+        if: ${{ !startsWith(github.ref, 'refs/tags/') }}
+        run: |
+          curl -X POST "https://api.vercel.com/v2/deployments/${{ steps.deploy.outputs.deploy_id }}/aliases" \
+            -H "Authorization: Bearer ${{ secrets.VERCEL_TOKEN }}" \
+            -H "Content-Type: application/json" \
+            -d '{
+              "alias": "verification-center-preview.tinfoil.sh"
+            }'
